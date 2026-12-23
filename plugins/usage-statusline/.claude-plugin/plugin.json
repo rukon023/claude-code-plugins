@@ -1,7 +1,7 @@
 {
   "name": "usage-statusline",
-  "version": "0.3.1",
-  "description": "Two-line status line with model, context usage, 5-hour and 7-day rate limit bars with reset times, a weekly timeline, then folder and git branch",
+  "version": "0.4.0",
+  "description": "Two-line status line with model, context usage, 5-hour and 7-day rate limit bars with a time-elapsed marker and reset times, then folder and git branch",
   "author": { "name": "Rukon" },
   "repository": "https://github.com/rukon023/claude-code-plugins",
   "license": "MIT",
