@@ -1,6 +1,6 @@
 {
   "name": "toast-notify",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Windows notifications when Claude finishes and waits for you, and when it is blocked on a permission prompt",
   "author": { "name": "Rukon" },
   "repository": "https://github.com/rukon023/claude-code-plugins",
