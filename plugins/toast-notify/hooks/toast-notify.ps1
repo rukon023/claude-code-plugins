@@ -76,10 +76,13 @@ if ($payload.hook_event_name -eq 'Notification') {
 # Only notify when the main session is really done and waiting for the user:
 # not for subagents, not when another Stop hook made Claude continue, and not
 # while background work is still running and will wake the session again.
+# Monitors do not count: they can run for the whole session (publishing an
+# artifact starts one automatically), so counting them would silence every
+# notification after the first publish.
 if ($payload.hook_event_name -ne 'Stop') { exit 0 }
 if ($payload.agent_id) { exit 0 }
 if ($payload.stop_hook_active) { exit 0 }
-if (@($payload.background_tasks).Where({ $_ }).Count -gt 0) { exit 0 }
+if (@($payload.background_tasks).Where({ $_ -and $_.type -ne 'monitor' }).Count -gt 0) { exit 0 }
 
 # Find the last assistant message
 $last = [string]$payload.last_assistant_message
